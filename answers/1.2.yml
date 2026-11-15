@@ -1,0 +1,7 @@
+# Task 1.2 · build the staff WLAN
+# Write each answer after its colon, then click Check task 1.2 under the guide.
+# Guide: https://networkdoodles.com/labs/wireless-101-lab/task-1-2/
+
+# Follow along: build STAFF on wlc1, then watch c1 join it (click c1: capeos-client status)
+c1_address:   # The address c1 got once it joined STAFF
+c1_band:   # The band c1 joined on: 2.4, 5 or 6 (GHz)

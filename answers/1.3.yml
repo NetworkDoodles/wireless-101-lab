@@ -1,0 +1,6 @@
+# Task 1.3 · the laptops that dropped
+# Write each answer after its colon, then click Check task 1.3 under the guide.
+# Guide: https://networkdoodles.com/labs/wireless-101-lab/task-1-3/
+
+# Challenge: after make break T=1.3, c1 and c3 can't join STAFF. Find out why on wlc1 and fix it.
+broken_object:   # The name of the thing on wlc1 that was turned off

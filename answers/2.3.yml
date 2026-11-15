@@ -1,0 +1,7 @@
+# Task 2.3 · the access point that won't join
+# Write each answer after its colon, then click Check task 2.3 under the guide.
+# Guide: https://networkdoodles.com/labs/wireless-101-lab/task-2-3/
+
+# Challenge: after make break T=2.3, ap2 can't join the controller. Find out why and fix it.
+# Its log (click ap2 on the Topology tab), the controller's log and sw1 are where to look.
+cause:   # In a few words: what stopped ap2 from joining

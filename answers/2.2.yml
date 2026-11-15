@@ -1,0 +1,13 @@
+# Task 2.2 · capture an access point joining
+# Write each answer after its colon, then click Check task 2.2 under the guide.
+# Guide: https://networkdoodles.com/labs/wireless-101-lab/task-2-2/
+
+# Follow along: make capture AT=ap1:eth1 NAME=2.2 X=reset-ap1, then open captures/2.2.pcapng in Wireshark
+# with captures/2.2.keys as the (D)TLS key log file
+capwap_control_port:   # The UDP port CAPWAP control uses on the controller
+first_message:   # The first CAPWAP message ap1 sends, before any encryption
+dtls_version:   # The DTLS version that protects the rest: 1.0, 1.2 or 1.3
+first_encrypted_message:   # The first CAPWAP message you can read once it's decrypted
+
+# Challenge
+ap1_location:   # The location ap1 tells the controller, inside that message

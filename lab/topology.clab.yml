@@ -1,0 +1,73 @@
+# The lab, in containerlab: a small office's wireless network.
+#
+#                 ┌── eth1 ── wlc1  wireless controller (CapeOS Beacon), 10.10.10.2 in VLAN 10
+#                 │
+#   sw1 (switch) ─┼── eth2 ── ap1 ── eth2 ~~ c1   staff laptop   (WPA2: STAFF)
+#   CapeOS Bolt   │                  eth3 ~~ c2   guest phone    (open: GUEST)
+#   the VLANs,    ├── eth3 ── ap2 ── eth2 ~~ c3   staff laptop   (WPA2: STAFF)
+#   routing and   │
+#   DHCP          └── eth4 ── web   a web server, 10.10.50.10 in VLAN 50
+#
+#   VLAN 10 wireless-mgmt  10.10.10.0/24   the controller
+#   VLAN 20 access-points  10.10.20.0/24   the APs, by DHCP; option 138 tells them the controller's address
+#   VLAN 30 staff          10.10.30.0/24   staff clients, central switching (through the controller)
+#   VLAN 40 guest          10.10.40.0/24   guest clients, local switching (straight out of the AP)
+#   VLAN 50 servers        10.10.50.0/24   web
+#
+# Nothing here is radio. Each client's wlan0 is a cable to a spare port of its AP (an "air port") that carries
+# real 802.11 frames inside Ethernet: a capture on it shows a real join. containerlab names ports by their Linux
+# names: on sw1, eth1 is GigabitEthernet1.
+name: w101
+prefix: ""                          # containers are named after the nodes
+
+mgmt:
+  network: w101-mgmt
+  ipv4-subnet: 172.80.103.0/24
+
+topology:
+  defaults:
+    env: { CAPEOS_USER: admin, CAPEOS_PASSWORD: capeos-lab }
+  nodes:
+    wlc1:
+      kind: linux
+      image: ghcr.io/dkhenderson2/capeos-beacon:0.0.2
+      # The controller writes each DTLS session's keys to flash:, so chapter 2 can decrypt the CAPWAP join.
+      env: { CAPEOS_CAPWAP_KEYLOG: "1" }
+      binds: [configs/wlc1.cfg:/flash/startup-config:ro]
+    sw1:
+      kind: linux
+      image: ghcr.io/dkhenderson2/capeos-bolt:0.11.1
+      env: { CAPEOS_PLATFORM: switch, CAPEOS_PORTS: "4" }
+      binds: [configs/sw1.cfg:/flash/startup-config:ro]
+    ap1:
+      kind: linux
+      image: ghcr.io/dkhenderson2/capeos-ap:0.0.2
+      env: { CAPEOS_AP_MAC: 0e01.0000.0001, CAPEOS_AP_LOCATION: "open plan, east" }
+    ap2:
+      kind: linux
+      image: ghcr.io/dkhenderson2/capeos-ap:0.0.2
+      env: { CAPEOS_AP_MAC: 0e01.0000.0002, CAPEOS_AP_LOCATION: "open plan, west" }
+    c1:
+      kind: linux
+      image: ghcr.io/dkhenderson2/capeos-client:0.0.2
+      env: { CAPEOS_CLIENT_SSID: STAFF, CAPEOS_CLIENT_PSK: "orange-kite-river", CAPEOS_CLIENT_MAC: 0a00.0000.00c1 }
+    c2:
+      kind: linux
+      image: ghcr.io/dkhenderson2/capeos-client:0.0.2
+      env: { CAPEOS_CLIENT_SSID: GUEST, CAPEOS_CLIENT_BAND: "2.4", CAPEOS_CLIENT_PROTOCOL: 11n, CAPEOS_CLIENT_MAC: 0a00.0000.00c2 }
+    c3:
+      kind: linux
+      image: ghcr.io/dkhenderson2/capeos-client:0.0.2
+      env: { CAPEOS_CLIENT_SSID: STAFF, CAPEOS_CLIENT_PSK: "orange-kite-river", CAPEOS_CLIENT_MAC: 0a00.0000.00c3 }
+    # A small Linux server, no management port: eth1 is its only network card.
+    web: { kind: linux, image: nd-w101host:1, network-mode: none, exec: [start web] }
+
+  links:
+    - { type: veth, mtu: 1500, endpoints: [{ node: wlc1, interface: eth1 }, { node: sw1, interface: eth1 }] }
+    - { type: veth, mtu: 1500, endpoints: [{ node: ap1, interface: eth1 }, { node: sw1, interface: eth2 }] }
+    - { type: veth, mtu: 1500, endpoints: [{ node: ap2, interface: eth1 }, { node: sw1, interface: eth3 }] }
+    - { type: veth, mtu: 1500, endpoints: [{ node: web, interface: eth1, mac: "aa:aa:aa:50:50:10" }, { node: sw1, interface: eth4 }] }
+    # The air: one client per air port.
+    - { type: veth, mtu: 1500, endpoints: [{ node: c1, interface: wlan0 }, { node: ap1, interface: eth2 }] }
+    - { type: veth, mtu: 1500, endpoints: [{ node: c2, interface: wlan0 }, { node: ap1, interface: eth3 }] }
+    - { type: veth, mtu: 1500, endpoints: [{ node: c3, interface: wlan0 }, { node: ap2, interface: eth2 }] }

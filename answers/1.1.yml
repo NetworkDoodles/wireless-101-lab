@@ -1,0 +1,15 @@
+# Task 1.1 · read the controller
+# Write each answer after its colon, then click Check task 1.1 under the guide.
+# Guide: https://networkdoodles.com/labs/wireless-101-lab/task-1-1/
+
+# Follow along: on wlc1 (click wlc1 on the Topology tab): show ap summary, show wlan summary,
+# show wireless profile policy detailed guest-local, show ap tag summary, show ip interface brief
+aps_joined:   # How many access points have joined the controller
+guest_wlan_id:   # GUEST's WLAN ID
+guest_policy_profile:   # The policy profile the office policy tag gives GUEST
+guest_vlan:   # The VLAN that profile puts guests in
+guest_switching:   # central or local: where guests' traffic leaves the network
+
+# Challenge
+ap2_policy_tag:   # ap2's policy tag
+controller_ip:   # The controller's own address, the one the access points join

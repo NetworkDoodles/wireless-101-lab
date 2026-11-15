@@ -1,0 +1,10 @@
+# Task 3.4 · central and local switching
+# Write each answer after its colon, then click Check task 3.4 under the guide.
+# Guide: https://networkdoodles.com/labs/wireless-101-lab/task-3-4/
+
+# Follow along: ping web from c1 and c2, then on sw1: show mac address-table
+c1_port:   # The sw1 port where sw1 learns c1's MAC address
+c2_port:   # The sw1 port where sw1 learns c2's MAC address
+
+# Challenge: make capture AT=sw1:eth2 NAME=3.4 X=ping-c1, then find c1's pings in it
+capwap_data_port:   # The UDP port that carries c1's frames between ap1 and the controller

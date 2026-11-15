@@ -1,0 +1,8 @@
+# Task 2.1 · bind ap2
+# Write each answer after its colon, then click Check task 2.1 under the guide.
+# Guide: https://networkdoodles.com/labs/wireless-101-lab/task-2-1/
+
+# Follow along: show ap summary, show ap tag summary, then the log (show logging) after you bind ap2
+ap2_ip:   # ap2's IP address
+ap2_found_controller_by:   # How ap2 learned the controller's address: dhcp, dns, broadcast or static
+ap2_left_because:   # Why ap2 left and rejoined after you bound it (the AP_LEFT line in the log)

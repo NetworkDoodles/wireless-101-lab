@@ -1,0 +1,6 @@
+# Task 4.1 · the mystery
+# Write each answer after its colon, then click Check task 4.1 under the guide.
+# Guide: https://networkdoodles.com/labs/wireless-101-lab/task-4-1/
+
+# Challenge: after make break T=4.1, the guest phone (c2) can't get online. Find the fault and fix it.
+fault:   # Which one it was: wlan (GUEST is off), trunk (VLAN 40 isn't on ap1's port), tag (ap1 lost its tags) or dhcp (the guest pool is gone)

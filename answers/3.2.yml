@@ -1,0 +1,8 @@
+# Task 3.2 · the new passphrase
+# Write each answer after its colon, then click Check task 3.2 under the guide.
+# Guide: https://networkdoodles.com/labs/wireless-101-lab/task-3-2/
+
+# Challenge: after make break T=3.2, IT "updated" STAFF's passphrase and every staff laptop dropped.
+# Find out why from wlc1's log and a client's status, and get them back online.
+log_reason:   # The reason wlc1's log gives when the laptops leave
+reason_code:   # The 802.11 reason code the laptops were deauthenticated with (capeos-client status)

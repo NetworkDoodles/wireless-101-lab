@@ -1,0 +1,15 @@
+# Task 3.1 · read a client
+# Write each answer after its colon, then click Check task 3.1 under the guide.
+# Guide: https://networkdoodles.com/labs/wireless-101-lab/task-3-1/
+
+# Follow along: on wlc1, show wireless client summary, then show wireless client mac 0a00.0000.00c2 detail
+c2_address:   # c2's IP address
+c2_ap:   # The access point c2 is on
+c2_band:   # c2's band: 2.4, 5 or 6 (GHz)
+c2_channel:   # c2's channel
+c2_vlan:   # c2's VLAN
+c2_switching:   # central or local
+
+# Challenge: the same for c1
+c1_vlan:   # c1's VLAN
+c1_switching:   # central or local

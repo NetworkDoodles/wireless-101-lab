@@ -1,0 +1,12 @@
+# Task 3.3 · capture a client joining
+# Write each answer after its colon, then click Check task 3.3 under the guide.
+# Guide: https://networkdoodles.com/labs/wireless-101-lab/task-3-3/
+
+# Follow along: make capture AT=ap1:eth2 NAME=3.3 X=rejoin-c1, then open captures/3.3.pcapng in Wireshark
+auth_algorithm:   # The authentication algorithm in the Authentication frames
+anonce_message:   # Which EAPOL message (1 to 4) carries the ANonce
+first_mic_message:   # Which EAPOL message is the first to carry a MIC
+
+# Challenge
+group_key_message:   # Which EAPOL message delivers the group key
+after_handshake:   # The protocol c1 uses right after the handshake, before it can talk to anyone
