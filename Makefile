@@ -9,7 +9,7 @@ PY := $(VENV)/bin/python
 TOPO := lab/topology.clab.yml
 # CapeOS images, pinned: the Beacon line (controller, access point, client) and Bolt (the switch).
 CAPEOS := ghcr.io/dkhenderson2
-IMAGES := $(CAPEOS)/capeos-beacon:0.0.2 $(CAPEOS)/capeos-ap:0.0.2 $(CAPEOS)/capeos-client:0.0.2 ghcr.io/dkhenderson2/capeos-bolt:0.11.1
+IMAGES := $(CAPEOS)/capeos-beacon:0.0.2 $(CAPEOS)/capeos-ap:0.0.2 $(CAPEOS)/capeos-client:0.0.2 ghcr.io/dkhenderson2/capeos-bolt:0.11.2
 HOST := nd-w101host:1
 SHARK := nd-shark:1
 WIRESHARK := lscr.io/linuxserver/wireshark:4.6.9

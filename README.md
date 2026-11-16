@@ -52,7 +52,7 @@ On your own laptop instead: open the repo in its dev container (VS Code's *Reope
 
 - **wlc1** runs CapeOS Beacon, a lab wireless controller with an IOS-XE-style CLI. **ap1** and **ap2** run the
   CapeOS lab access point, and **c1** to **c3** the CapeOS lab wireless client: all three from
-  [CapeOS](https://gitlab.com/networkdoodles/capeos), Beacon 0.0.2. **sw1** runs CapeOS Bolt 0.11.1. **web** is a
+  [CapeOS](https://gitlab.com/networkdoodles/capeos), Beacon 0.0.2. **sw1** runs CapeOS Bolt 0.11.2. **web** is a
   small Alpine Linux server.
 - The access points join the controller over CAPWAP, protected by DTLS. The controller writes the DTLS keys to a
   key log (a lab setting), and `make capture ... X=reset-ap1` copies it next to the capture so Wireshark can
